@@ -1,0 +1,22 @@
+
+# Thư mục build và publish
+bin/
+obj/
+publish/
+*.zip
+
+# Cơ sở dữ liệu local
+*.db
+*.sqlite
+
+# File cấu hình chứa thông tin riêng tư
+appsettings.json
+appsettings.Development.json
+appsettings.*.json
+!appsettings.example.json
+
+# File hệ thống và IDE
+.DS_Store
+.vs/
+*.user
+*.suo

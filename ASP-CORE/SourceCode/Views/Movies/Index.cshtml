@@ -1,0 +1,121 @@
+
+@model IEnumerable<_31241027476_NgoMyChau.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+}
+
+<style>
+    .movie-card {
+        height: 100%;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .movie-image {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        background: #f5f5f5;
+        padding: 8px;
+    }
+
+    .movie-info {
+        padding: 16px;
+    }
+
+    .movie-title {
+        font-size: 18px;
+        font-weight: 700;
+        min-height: 48px;
+        margin-bottom: 12px;
+    }
+
+    .movie-summary {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.5;
+        min-height: 63px;
+    }
+
+    .movie-price {
+        color: #dc3545;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .movie-label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">31241027476 - Ngo My Chau</h2>
+        <p class="text-muted">Danh sách phim</p>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <div class="movie-card">
+
+                    <img src="@item.PicturePath"
+                         class="movie-image"
+                         alt="@item.Title" />
+
+                    <div class="movie-info">
+
+                        <h5 class="movie-title">
+                            @item.Title
+                        </h5>
+
+                        <p>
+                            <span class="movie-label">Đánh giá:</span>
+                            @item.Rated/5
+                        </p>
+
+                        <p class="movie-price">
+                            @item.Price.ToString("N0") VNĐ
+                        </p>
+
+                        <p class="movie-summary">
+                            @item.Summary
+                        </p>
+
+                        <p>
+                            <span class="movie-label">Ngày phát hành:</span>
+                            @item.ReleaseDate.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <p>
+                            <span class="movie-label">Thể loại:</span>
+                            @(item.GenreObj?.Name ?? "Chưa phân loại")
+                        </p>
+
+                        <a class="btn btn-primary w-100"
+                           asp-action="AddToCart"
+                           asp-route-id="@item.ID">
+                            Mua ngay
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>
