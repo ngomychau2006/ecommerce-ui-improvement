@@ -10,3 +10,12 @@ CÁCH CHẠY
 - Mở file index.html của từng thư mục bằng Chrome. Có thể dùng extension Live Server trong VS Code để chạy ổn định.
 - Hai bài giao diện dùng CDN nên cần kết nối Internet.
 - Riêng LMS: xem README trong 02-jquery-lms.
+
+LINK GITHUB PAGE
+1. Bài 1 – E-commerce:
+https://ngomychau2006.github.io/ecommerce-ui-improvement/Advance_Font_end/01-ecommerce/
+3. Bài 3 – Flappy Bird:
+https://ngomychau2006.github.io/ecommerce-ui-improvement/Advance_Font_end/03-flappy-bird/
+
+LINK SOURCE CODE BÀI 2
+https://github.com/ngomychau2006/ecommerce-ui-improvement/tree/main/Advance_Font_end/02-jquery-lms
